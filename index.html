@@ -47,6 +47,7 @@ section.on:nth-of-type(2n){animation:circle .9s ease both}section.on:nth-of-type
 @keyframes circle{from{clip-path:circle(0)}to{clip-path:circle(150%)}}@keyframes slide{from{transform:translateX(-110%)}}@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 section.on{min-height:100vh}
+.gating{display:flex;flex-direction:column}.gating #yt{order:-1;margin-top:0!important}
 </style>
 </head>
 <body>
@@ -103,6 +104,7 @@ section.on{min-height:100vh}
 <span class="name" dir="ltr">Tasneem</span>
 <button id="again2">من الأول 🔁</button>
 </section>
+<div id="gate" hidden><h2>🎧 جهّزي المزيكا</h2><p>لو طلع إعلان دوسي «تخطي»<br>ولو الأغنية ما بدأتش دوسي ▶️<br>وأول ما تسمعيها.. يلا بينا</p><button id="start">يلا نبدأ 🎁</button></div>
 <div id="yt" style="margin-top:3rem;line-height:0"></div>
 </main>
 <audio id="song" loop preload="auto"></audio>
@@ -111,6 +113,7 @@ section.on{min-height:100vh}
 const $=s=>document.querySelector(s),S=[...document.querySelectorAll('section')],ar=n=>n.toLocaleString('ar-EG');
 let at=0;
 const song=$('#song');
+$('#start').onclick=()=>{const w=$('#yt iframe').contentWindow;[['seekTo',[13,true]],['playVideo',[]]].forEach(([func,args])=>w.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube.com'));$('#gate').hidden=true;$('main').classList.remove('gating');go(1)};
 $('#mute').onclick=()=>song.paused?song.play():song.pause();
 const seg=new Intl.Segmenter('ar');
 document.querySelectorAll('.paper,figcaption').forEach(el=>{
@@ -119,7 +122,7 @@ for(const n of N){if(!n.textContent.trim())continue;const f=document.createDocum
 let t,i;new IntersectionObserver(([e])=>{if(e.isIntersecting){if(t)return;i=0;t=setInterval(()=>{if(i)C[i-1].classList.remove('cur');if(i>=C.length){clearInterval(t);return}C[i].classList.add('see','cur');i++},55)}else{clearInterval(t);t=0;C.forEach(c=>c.classList.remove('see','cur'))}}).observe(el)});
 function go(n){S[at].classList.remove('on');S[at=n].classList.add('on');scrollTo(0,0)}
 function heart(){const h=document.createElement('i');h.className='h';h.textContent=['🤍','💗','🌸','✨','🎈','🦋'][Math.random()*6|0];h.style.left=Math.random()*95+'%';h.style.animationDuration=5+Math.random()*5+'s';document.body.append(h);setTimeout(()=>h.remove(),10000)}
-function unlock(){const v=$('#pw').value.trim();if(v==='19'||v==='١٩'){go(1);const f=document.createElement("iframe");f.src="https://www.youtube.com/embed/lt_pQqHYZSY?autoplay=1&playsinline=1&start=16&loop=1&playlist=lt_pQqHYZSY";f.allow="autoplay; encrypted-media";f.title="الليلادي - عمرو دياب";f.style.cssText="width:200px;height:200px;border:0;border-radius:1rem";$("#yt").append(f);setInterval(heart,350);if(song.getAttribute('src')){$('#mute').hidden=false;song.play().catch(()=>{})}}else $('#err').textContent='مش هي دي.. اكتبي سنّك الجديد بالأرقام'}
+function unlock(){const v=$('#pw').value.trim();if(v==='19'||v==='١٩'){S[0].classList.remove("on");$("#gate").hidden=false;$("main").classList.add("gating");scrollTo(0,0);const f=document.createElement("iframe");f.src="https://www.youtube.com/embed/lt_pQqHYZSY?autoplay=1&enablejsapi=1&playsinline=1&start=13&loop=1&playlist=lt_pQqHYZSY";f.allow="autoplay; encrypted-media";f.title="الليلادي - عمرو دياب";f.style.cssText="width:200px;height:200px;border:0;border-radius:1rem";$("#yt").append(f);setInterval(heart,350);if(song.getAttribute('src')){$('#mute').hidden=false;song.play().catch(()=>{})}}else $('#err').textContent='مش هي دي.. اكتبي سنّك الجديد بالأرقام'}
 $('#open').onclick=unlock;$('#pw').onkeydown=e=>{if(e.key==='Enter')unlock()};
 document.querySelectorAll('.next').forEach(b=>b.onclick=()=>go(at+1));
 let n=19;
