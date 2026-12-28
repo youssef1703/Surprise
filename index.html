@@ -50,7 +50,6 @@ section.on:nth-of-type(2n){animation:circle .9s ease both}section.on:nth-of-type
 </head>
 <body>
 <main>
-<div id="yt"></div>
 <section class="on">
 <p>🎀 ✨ 🌷 🦋 🌷 ✨ 🎀</p>
 <h1>💌 إلى<br><span class="name" dir="ltr">Tasneem</span></h1>
@@ -103,6 +102,7 @@ section.on:nth-of-type(2n){animation:circle .9s ease both}section.on:nth-of-type
 <span class="name" dir="ltr">Tasneem</span>
 <button id="again2">من الأول 🔁</button>
 </section>
+<div id="yt" style="margin-top:3rem;line-height:0"></div>
 </main>
 <audio id="song" loop preload="auto"></audio>
 <button id="mute" aria-label="تشغيل أو إيقاف الأغنية" hidden>🎵</button>
@@ -118,7 +118,7 @@ for(const n of N){if(!n.textContent.trim())continue;const f=document.createDocum
 let t,i;new IntersectionObserver(([e])=>{if(e.isIntersecting){if(t)return;i=0;t=setInterval(()=>{if(i)C[i-1].classList.remove('cur');if(i>=C.length){clearInterval(t);return}C[i].classList.add('see','cur');i++},55)}else{clearInterval(t);t=0;C.forEach(c=>c.classList.remove('see','cur'))}}).observe(el)});
 function go(n){S[at].classList.remove('on');S[at=n].classList.add('on');scrollTo(0,0)}
 function heart(){const h=document.createElement('i');h.className='h';h.textContent=['🤍','💗','🌸','✨','🎈','🦋'][Math.random()*6|0];h.style.left=Math.random()*95+'%';h.style.animationDuration=5+Math.random()*5+'s';document.body.append(h);setTimeout(()=>h.remove(),10000)}
-function unlock(){const v=$('#pw').value.trim();if(v==='19'||v==='١٩'){go(1);const f=document.createElement("iframe");f.src="https://www.youtube.com/embed/lt_pQqHYZSY?autoplay=1&playsinline=1&start=16&loop=1&playlist=lt_pQqHYZSY";f.allow="autoplay; encrypted-media";f.title="الليلادي - عمرو دياب";f.style.cssText="width:100%;height:200px;border:0;border-radius:.8rem;margin-bottom:1rem";$("#yt").append(f);setInterval(heart,350);if(song.getAttribute('src')){$('#mute').hidden=false;song.play().catch(()=>{})}}else $('#err').textContent='مش هي دي.. اكتبي سنّك الجديد بالأرقام'}
+function unlock(){const v=$('#pw').value.trim();if(v==='19'||v==='١٩'){go(1);const f=document.createElement("iframe");f.src="https://www.youtube.com/embed/lt_pQqHYZSY?autoplay=1&playsinline=1&start=16&loop=1&playlist=lt_pQqHYZSY";f.allow="autoplay; encrypted-media";f.title="الليلادي - عمرو دياب";f.style.cssText="width:200px;height:200px;border:0;border-radius:1rem";$("#yt").append(f);setInterval(heart,350);if(song.getAttribute('src')){$('#mute').hidden=false;song.play().catch(()=>{})}}else $('#err').textContent='مش هي دي.. اكتبي سنّك الجديد بالأرقام'}
 $('#open').onclick=unlock;$('#pw').onkeydown=e=>{if(e.key==='Enter')unlock()};
 document.querySelectorAll('.next').forEach(b=>b.onclick=()=>go(at+1));
 let n=19;
